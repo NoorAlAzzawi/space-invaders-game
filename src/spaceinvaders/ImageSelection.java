@@ -19,6 +19,21 @@ public class ImageSelection {
         return invaderImage;
     }
 
+    public void setCustomImage(String type, String imagePath) {
+        try {
+            Image newImage = loadImage(type, imagePath);
+            if (newImage != null) {
+                if (type.equals("shooter")) {
+                    shooterImage = newImage;
+                } else if (type.equals("invader")) {
+                    invaderImage = newImage;
+                }
+            }
+        } catch (Exception e) {
+            GameExceptions.showErrorDialog("Error setting " + type + " image: " + e.getMessage());
+        }
+    }
+
     public void setGameImages() {
         shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
         invaderImage = loadImage("invader", "./resources/InvaderImage.png");
