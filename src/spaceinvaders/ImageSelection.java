@@ -1,6 +1,7 @@
 package spaceinvaders;
 
 import java.awt.*;
+import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -35,34 +36,29 @@ public class ImageSelection {
     }
 
     public void setGameImages() {
-        shooterImage = loadImage("shooter", "./resources/ShooterImage.png");
-        invaderImage = loadImage("invader", "./resources/InvaderImage.png");
+        shooterImage = loadImage("shooter", "src/spaceinvaders/resources/ShooterImage.png");
+        invaderImage = loadImage("invader", "src/spaceinvaders/resources/InvaderImage.png");
     }
 
-    private static Image loadImage(String imageType, String defaultResourcePath) {
-        String imageUrl = JOptionPane.showInputDialog(null,
-                "Enter URL for " + imageType + " image (or leave blank for default):");
-
-        // Need to handle case where url is not an image, ie a png or jpeg.
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            try {
-                return ImageIO.read(new URL(imageUrl));
-            } catch (MalformedURLException e) {
-                GameExceptions.showErrorDialog(
-                        "Invalid URL for " + imageType + " image: " + e.getMessage() + "\nLoading default image");
-            } catch (IOException e) {
-                GameExceptions.showErrorDialog(
-                        "Failed to load " + imageType + " image: " + e.getMessage() + "\nLoading default image");
-            }
-        }
-
-        // If no URL is provided or URL fails, load the default resource
+    private static Image loadImage(String imageType, String imagePath) {
         try {
-            return ImageIO.read(ImageSelection.class.getResource(defaultResourcePath));
+            if (imagePath.startsWith("http") || imagePath.startsWith("https")) {
+                // Load from URL
+                return ImageIO.read(new URL(imagePath));
+            } else {
+                // Load from local file
+                File file = new File(imagePath);
+                if (file.exists()) {
+                    return ImageIO.read(file);
+                } else {
+                    throw new IOException("File not found: " + imagePath);
+                }
+            }
+        } catch (MalformedURLException e) {
+            GameExceptions.showErrorDialog("Invalid URL for " + imageType + " image: " + e.getMessage());
         } catch (IOException e) {
-            GameExceptions.showErrorDialog("Failed to load default " + imageType + " image: " + e.getMessage());
+            GameExceptions.showErrorDialog("Failed to load " + imageType + " image: " + e.getMessage());
         }
-
         return null;
     }
 }
