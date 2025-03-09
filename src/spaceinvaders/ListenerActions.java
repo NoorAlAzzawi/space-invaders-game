@@ -73,7 +73,6 @@ public class ListenerActions {
     }
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
-
         int key = e.getKeyCode();
         if (key == KeyEvent.VK_LEFT) {
             game.moveLeft = true;
@@ -81,7 +80,9 @@ public class ListenerActions {
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = true;
         }
-
+        if (key == KeyEvent.VK_SPACE) {
+            game.shooting = true; // Enable continuous shooting
+        }
     }
 
     public void keyReleased(KeyEvent e, SpaceInvadersUI game) {
@@ -92,5 +93,9 @@ public class ListenerActions {
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = false;
         }
+        if (key == KeyEvent.VK_SPACE) {
+            game.shooting = false; // Stop shooting when the spacebar is released
+        }
     }
 }
+
