@@ -16,14 +16,18 @@ public class ListenerActions {
         if (game.moveRight && shooter_X_Coordinate < game.getWidth() - shooter_Width) {
             game.setShooter_X_Coordinate(shooter_X_Coordinate + 5);
         }
-
+        // Handle continuous shooting
+        if (game.shooting) {
+            fireBullet(game);
+        }
         // Add new falling invaderboxs randomly
         if (game.random.nextInt(100) < 2) {
             int x = game.random.nextInt(game.getWidth());
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
-
+      
+        moveBullets(game);
     }
 
     private void fireBullet(SpaceInvadersUI game) {
@@ -45,13 +49,15 @@ public class ListenerActions {
             }
         }
 
-        // Move bullets up
-        Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
-        while (bulletIterator.hasNext()) {
-            SpaceInvadersUI.Bullet bullet = bulletIterator.next();
-            bullet.y -= 5;
-            if (bullet.y < 0) {
-                bulletIterator.remove(); // Remove bullets that go off the screen
+
+        private void moveBullets(SpaceInvadersUI game) {
+            Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
+            while (bulletIterator.hasNext()) {
+                SpaceInvadersUI.Bullet bullet = bulletIterator.next();
+                bullet.y -= 5;
+                if (bullet.y < 0) {
+                    bulletIterator.remove(); // Remove bullets that go off the screen
+                }
             }
         }
 
@@ -70,7 +76,7 @@ public class ListenerActions {
                 }
             }
         }
-    }
+    
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
         int key = e.getKeyCode();
