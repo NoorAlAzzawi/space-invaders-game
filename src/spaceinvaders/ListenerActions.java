@@ -9,6 +9,7 @@ public class ListenerActions {
     public void updatePositions(SpaceInvadersUI game) {
         int shooter_X_Coordinate = game.getShooter_X_Coordinate();
         int shooter_Width = game.getShooterWidth();
+
         // Move shooter left or right
         if (game.moveLeft && shooter_X_Coordinate > 0) {
             game.setShooter_X_Coordinate(shooter_X_Coordinate - 5);
@@ -16,17 +17,19 @@ public class ListenerActions {
         if (game.moveRight && shooter_X_Coordinate < game.getWidth() - shooter_Width) {
             game.setShooter_X_Coordinate(shooter_X_Coordinate + 5);
         }
+
         // Handle continuous shooting
         if (game.shooting) {
             fireBullet(game);
         }
-        // Add new falling invaderboxs randomly
+
+        // Add new falling invaders randomly
         if (game.random.nextInt(100) < 2) {
             int x = game.random.nextInt(game.getWidth());
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
-      
+        moveInvaders(game);
         moveBullets(game);
         checkCollisions(game);
     }
@@ -36,49 +39,47 @@ public class ListenerActions {
         int shooter_width = game.getShooterWidth();
         int shooter_height = game.getShooterHeight();
         game.bullets.add(
-        game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+                game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
     }
 
-
-        // Move invaderboxes down
+    private void moveInvaders(SpaceInvadersUI game) {
         Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
             SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
             invaderbox.y += 2;
             if (invaderbox.y > game.getHeight()) {
-                invaderboxIterator.remove(); // Remove invaderboxes that go off the screen
+                invaderboxIterator.remove(); // Remove invaders that go off the screen
             }
         }
+    }
 
+    private void moveBullets(SpaceInvadersUI game) {
+        Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
+        while (bulletIterator.hasNext()) {
+            SpaceInvadersUI.Bullet bullet = bulletIterator.next();
+            bullet.y -= 5;
+            if (bullet.y < 0) {
+                bulletIterator.remove(); // Remove bullets that go off the screen
+            }
+        }
+    }
 
-        private void moveBullets(SpaceInvadersUI game) {
-            Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
-            while (bulletIterator.hasNext()) {
-                SpaceInvadersUI.Bullet bullet = bulletIterator.next();
-                bullet.y -= 5;
-                if (bullet.y < 0) {
-                    bulletIterator.remove(); // Remove bullets that go off the screen
+    private void checkCollisions(SpaceInvadersUI game) {
+        Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
+        while (bulletIterator.hasNext()) {
+            SpaceInvadersUI.Bullet bullet = bulletIterator.next();
+            Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
+            while (invaderboxIterator.hasNext()) {
+                SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
+                if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
+                        new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
+                    bulletIterator.remove();
+                    invaderboxIterator.remove();
+                    break; // Exit inner loop once collision occurs
                 }
             }
         }
-
-        private void checkCollisions(SpaceInvadersUI game) {
-            Iterator<SpaceInvadersUI.Bullet> bulletIterator = game.bullets.iterator();
-            while (bulletIterator.hasNext()) {
-                SpaceInvadersUI.Bullet bullet = bulletIterator.next();
-                Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
-                while (invaderboxIterator.hasNext()) {
-                    SpaceInvadersUI.InvaderBox invaderbox = invaderboxIterator.next();
-                    if (new Rectangle(bullet.x - 5, bullet.y, 10, 10).intersects(
-                            new Rectangle(invaderbox.x, invaderbox.y, invaderbox.size, invaderbox.size))) {
-                        bulletIterator.remove();
-                        invaderboxIterator.remove();
-                        break; // Exit inner loop once collision occurs
-                    }
-                }
-            }
-        }
-    
+    }
 
     public void keyPressed(KeyEvent e, SpaceInvadersUI game) {
         int key = e.getKeyCode();
