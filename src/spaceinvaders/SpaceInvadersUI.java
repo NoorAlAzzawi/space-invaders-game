@@ -8,6 +8,7 @@ import javax.swing.*;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
 
+    public boolean shooting = false;
     private final Timer timer;
     public ArrayList<InvaderBox> invaderboxes;
     public ArrayList<Bullet> bullets;
