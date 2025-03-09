@@ -79,17 +79,75 @@ public class MenuBarHandler {
             }
         });
         menu.add(customOption);
-}
+    }
+    
 
-private void addBulletMenuItems(JMenu menu) {
-    String[] bulletOptions = {"Circle", "Square", "Triangle"};
+    private void addBulletMenuItems(JMenu menu) {
+        String[] bulletOptions = {"Circle", "Square", "Triangle"};
 
-    for (String bulletType : bulletOptions) {
-        JMenuItem menuItem = new JMenuItem(bulletType);
-        menuItem.addActionListener(e -> {
-            gameUI.setBulletType(bulletType);
-            gameUI.repaint();
+        for (String bulletType : bulletOptions) {
+            JMenuItem menuItem = new JMenuItem(bulletType);
+            menuItem.addActionListener(e -> {
+                gameUI.setBulletType(bulletType);
+                gameUI.repaint();
+            });
+            menu.add(menuItem);
+        }
+    }
+
+    private void addMusicMenuItems(JMenu menu) {
+        String[] musicOptions = {
+            "src/spaceinvaders/resources/music1.wav",
+            "src/spaceinvaders/resources/music2.wav",
+            "src/spaceinvaders/resources/music3.wav",
+            "src/spaceinvaders/resources/music4.wav",
+        };
+
+        for (String musicPath : musicOptions) {
+            JMenuItem menuItem = new JMenuItem(getFileName(musicPath));
+            menuItem.addActionListener(e -> playMusic(musicPath));
+            menu.add(menuItem);
+        }
+
+        JMenuItem customOption = new JMenuItem("Enter Custom Music URL");
+        customOption.addActionListener(e -> {
+            String url = JOptionPane.showInputDialog("Enter custom music URL:");
+            if (url != null && !url.trim().isEmpty()) {
+                playMusic(url);
+            }
         });
-        menu.add(menuItem);
+
+        menu.add(customOption);
+    }
+
+    private String getFileName(String path) {
+        return path.contains("/") ? path.substring(path.lastIndexOf("/") + 1) : path;
+    }
+
+    private void playMusic(String musicPath) {
+        stopMusic();
+
+        try {
+            File file = new File(musicPath);
+            if (!file.exists()) {
+                throw new IOException("Music file not found: " + musicPath);
+            }
+
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
+            clip = AudioSystem.getClip();
+            clip.open(audioStream);
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+            clip.start();
+
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException e) {
+            GameExceptions.showErrorDialog("Error playing music: " + e.getMessage());
+        }
+    }
+
+    private void stopMusic() {
+        if (clip != null && clip.isRunning()) {
+            clip.stop();
+            clip.close();
+        }
     }
 }
