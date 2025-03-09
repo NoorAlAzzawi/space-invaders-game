@@ -91,7 +91,26 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
         // Draw bullets (bullets)
-        paintingActions.drawBullets(g, bullets);
+        drawBullets(g);
+    }
+
+    private void drawBullets(Graphics g) {
+        g.setColor(Color.YELLOW);
+        for (Bullet bullet : bullets) {
+            switch (bulletType) {
+                case "Circle":
+                    g.fillOval(bullet.x - 5, bullet.y, 10, 10);
+                    break;
+                case "Square":
+                    g.fillRect(bullet.x - 5, bullet.y, 10, 10);
+                    break;
+                default: // Triangle (default)
+                    int[] xPoints = { bullet.x, bullet.x - 5, bullet.x + 5 };
+                    int[] yPoints = { bullet.y, bullet.y + 10, bullet.y + 10 };
+                    g.fillPolygon(xPoints, yPoints, 3);
+                    break;
+            }
+        }
     }
 
     public int getShooterWidth() {
