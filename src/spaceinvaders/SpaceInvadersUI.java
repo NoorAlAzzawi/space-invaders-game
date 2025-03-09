@@ -7,7 +7,6 @@ import java.util.Random;
 import javax.swing.*;
 
 public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListener {
-
     public boolean shooting = false;
     private final Timer timer;
     public ArrayList<InvaderBox> invaderboxes;
@@ -20,12 +19,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     private int shooter_width = 50;
     private int shooter_height = 60;
     private int shooter_X_Coordinate = 200;
+    private String bulletType = "Triangle"; // Default bullet shape
 
     // Constructor
     public SpaceInvadersUI() {
-        //
         timer = new Timer(20, this); // 20ms delay for smoother animations
-        invaderboxes = new ArrayList<>(); // Need to describe what ArrayList<> is.
+        invaderboxes = new ArrayList<>();
         bullets = new ArrayList<>();
         random = new Random();
         moveLeft = false;
@@ -41,21 +40,19 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         addKeyListener(this);
         timer.start();
 
-           // Initialize menu bar
-           SwingUtilities.invokeLater(this::setMenuBar);
+        // Initialize menu bar
+        SwingUtilities.invokeLater(this::setMenuBar);
+    }
+
+    private void setMenuBar() {
+        JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (parentFrame != null) {
+            MenuBarHandler menuBarHandler = new MenuBarHandler(this);
+            parentFrame.setJMenuBar(menuBarHandler.createMenuBar());
         }
-    
-        private void setMenuBar() {
-            JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
-            if (parentFrame != null) {
-                MenuBarHandler menuBarHandler = new MenuBarHandler(this);
-                parentFrame.setJMenuBar(menuBarHandler.createMenuBar());
-            }
-        }
-        
+    }
+
     @Override
-    // Perhaps change this to specifically look for timer event or move all code to
-    // ListenerActions and add overloading
     public void actionPerformed(ActionEvent e) {
         listenerActions.updatePositions(this);
         repaint();
@@ -73,24 +70,21 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
 
     @Override
     public void keyTyped(KeyEvent e) {
-        // Not used. Not providing an implementation Violates Integration Segregation
-        // Principle
-        // Could be used for character keys.
+        // Not used, following Interface Segregation Principle
     }
 
     @Override
-    // Let's move these methods into a separate PaintUI class
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         setBackground(Color.BLACK);
 
-        // Draw shooter (rectangle)
+        // Draw shooter
         paintingActions.drawShooter(g, this);
 
-        // Draw falling invaderboxes (as images)
+        // Draw invaders
         paintingActions.drawInvaders(g, invaderboxes, imageSelection.getInvaderImage(), this);
 
-        // Draw bullets (bullets)
+        // Draw bullets with different shapes
         drawBullets(g);
     }
 
@@ -114,31 +108,34 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
     }
 
     public int getShooterWidth() {
-        return (shooter_width);
+        return shooter_width;
     }
 
     public int getShooterHeight() {
-        return (shooter_height);
+        return shooter_height;
     }
 
     public int getShooter_X_Coordinate() {
-        return (shooter_X_Coordinate);
+        return shooter_X_Coordinate;
     }
 
     public void setShooter_X_Coordinate(int shooter_X) {
         shooter_X_Coordinate = shooter_X;
     }
 
+    // Method to set bullet type from menu selection
+    public void setBulletType(String bulletType) {
+        this.bulletType = bulletType;
+        System.out.println("Bullet type set to: " + bulletType);
+    }
 
-        // Method to set bullet type from menu selection
-        public void setBulletType(String bulletType) {
-            this.bulletType = bulletType;
-            System.out.println("Bullet type set to: " + bulletType);
-        }
-    // These are the characters or objects used in the game. Create a shooter class
-    // thing.
+    // Method to play selected music from the menu
+    public void playMusic(String musicPath) {
+        System.out.println("Playing music: " + musicPath);
+        // Future enhancement: Add actual music playback logic
+    }
 
-    // Inner class representing falling invaderboxes
+    // Inner class representing falling invader boxes
     public class InvaderBox {
         int x, y, size;
 
@@ -149,8 +146,7 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         }
     }
 
-    // Inner class representing bullets (bullets)
-    // Look for Java bullet class
+    // Inner class representing bullets
     public class Bullet {
         int x, y;
 
