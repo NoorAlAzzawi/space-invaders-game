@@ -80,3 +80,16 @@ public class MenuBarHandler {
         });
         menu.add(customOption);
 }
+
+private void addBulletMenuItems(JMenu menu) {
+    String[] bulletOptions = {"Circle", "Square", "Triangle"};
+
+    for (String bulletType : bulletOptions) {
+        JMenuItem menuItem = new JMenuItem(bulletType);
+        menuItem.addActionListener(e -> {
+            gameUI.setBulletType(bulletType);
+            gameUI.repaint();
+        });
+        menu.add(menuItem);
+    }
+}

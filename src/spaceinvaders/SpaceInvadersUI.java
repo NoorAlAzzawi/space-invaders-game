@@ -98,6 +98,12 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         shooter_X_Coordinate = shooter_X;
     }
 
+
+        // Method to set bullet type from menu selection
+        public void setBulletType(String bulletType) {
+            this.bulletType = bulletType;
+            System.out.println("Bullet type set to: " + bulletType);
+        }
     // These are the characters or objects used in the game. Create a shooter class
     // thing.
 
