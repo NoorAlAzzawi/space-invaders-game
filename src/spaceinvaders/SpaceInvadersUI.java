@@ -39,8 +39,19 @@ public class SpaceInvadersUI extends JPanel implements ActionListener, KeyListen
         setFocusable(true);
         addKeyListener(this);
         timer.start();
-    }
 
+           // Initialize menu bar
+           SwingUtilities.invokeLater(this::setMenuBar);
+        }
+    
+        private void setMenuBar() {
+            JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+            if (parentFrame != null) {
+                MenuBarHandler menuBarHandler = new MenuBarHandler(this);
+                parentFrame.setJMenuBar(menuBarHandler.createMenuBar());
+            }
+        }
+        
     @Override
     // Perhaps change this to specifically look for timer event or move all code to
     // ListenerActions and add overloading
