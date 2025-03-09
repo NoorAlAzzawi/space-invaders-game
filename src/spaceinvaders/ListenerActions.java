@@ -23,6 +23,18 @@ public class ListenerActions {
             game.invaderboxes.add(game.new InvaderBox(x, 0, 40)); // Example size 40
         }
 
+
+    }
+
+    private void fireBullet(SpaceInvadersUI game) {
+        int shooter_X_Coordinate = game.getShooter_X_Coordinate();
+        int shooter_width = game.getShooterWidth();
+        int shooter_height = game.getShooterHeight();
+        game.bullets.add(
+        game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
+    }
+
+
         // Move invaderboxes down
         Iterator<SpaceInvadersUI.InvaderBox> invaderboxIterator = game.invaderboxes.iterator();
         while (invaderboxIterator.hasNext()) {
@@ -69,13 +81,7 @@ public class ListenerActions {
         if (key == KeyEvent.VK_RIGHT) {
             game.moveRight = true;
         }
-        if (key == KeyEvent.VK_SPACE) {
-            int shooter_X_Coordinate = game.getShooter_X_Coordinate();
-            int shooter_width = game.getShooterWidth();
-            int shooter_height = game.getShooterHeight();
-            game.bullets.add(
-                    game.new Bullet(shooter_X_Coordinate + shooter_width / 2, game.getHeight() - shooter_height));
-        }
+
     }
 
     public void keyReleased(KeyEvent e, SpaceInvadersUI game) {
