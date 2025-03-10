@@ -3,7 +3,6 @@ package spaceinvaders;
 import javax.swing.*;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 import javax.sound.sampled.*;
 
 public class MenuBarHandler {
